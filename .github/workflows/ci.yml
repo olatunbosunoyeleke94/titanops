@@ -1,0 +1,22 @@
+
+name: TitanOps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build test image
+        run: docker build --target test -t titanops-test .
+
+      - name: Run automated tests
+        run: docker run --rm titanops-test
